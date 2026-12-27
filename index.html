@@ -318,14 +318,28 @@ function removeItem(index) {
 }
 
 function orderWhatsApp() {
+let name = document.getElementById("customerName").value;
+let phone = document.getElementById("customerPhone").value;
+let address = document.getElementById("customerAddress").value;
+  if (!name || !phone || !address) {
+    alert("Please fill all customer details!");
+    return;
+}
 
-    if (cart.length === 0) {
+if (!/^\d{10}$/.test(phone)) {
+    alert("Please enter a valid 10 digit mobile number!");
+    return;
+            }  if (cart.length === 0) {
         alert("Please add products to cart first!");
         return;
     }
 
-    let message = "Hello C MART INDIA! I want to order:\n\n";
-    let total = 0;
+    let message =
+"Hello C MART INDIA! New Order\n\n" +
+"Customer Name: " + name + "\n" +
+"Mobile Number: " + phone + "\n" +
+"Delivery Address: " + address + "\n\n" +
+"Order Details:\n";  let total = 0;
 
     cart.forEach(item => {
 
@@ -339,7 +353,7 @@ function orderWhatsApp() {
     });
 
     message += "\nTotal Amount: ₹" + total;
-
+message += "\n\nThank you for shopping with C MART INDIA!";
     let url = "https://wa.me/917838746903?text=" +
     encodeURIComponent(message);
 
