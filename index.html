@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>C MART INDIA</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -21,7 +24,13 @@ header {
     padding: 22px;
 }
 
-header h1 { margin: 0; }
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
 
 nav {
     background: #ff9800;
@@ -50,7 +59,9 @@ nav a {
     font-size: 16px;
 }
 
-h2 { text-align: center; }
+h2 {
+    text-align: center;
+}
 
 .products {
     display: grid;
@@ -61,29 +72,61 @@ h2 { text-align: center; }
 
 .product {
     background: white;
-    padding: 25px;
+    padding: 20px;
     border-radius: 12px;
     text-align: center;
     box-shadow: 0 2px 8px #ddd;
 }
 
-.product .photo {
+.photo {
     font-size: 65px;
 }
 
 .price {
-    color: #e65c00;
-    font-size: 22px;
+    color: #e65100;
+    font-size: 20px;
     font-weight: bold;
 }
 
 button {
     background: #ff9800;
     border: none;
-    padding: 12px 20px;
+    padding: 12px 18px;
     border-radius: 7px;
-    font-weight: bold;
     cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+button:hover {
+    background: #e68900;
+}
+
+.cart {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.cart-item {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: green;
+}
+
+.order-btn {
+    background: #25D366;
+    color: white;
+    width: 100%;
+    font-size: 17px;
+    padding: 15px;
 }
 
 footer {
@@ -91,6 +134,7 @@ footer {
     color: white;
     text-align: center;
     padding: 20px;
+    margin-top: 30px;
 }
 </style>
 </head>
@@ -98,35 +142,33 @@ footer {
 <body>
 
 <header>
-    <h1>🛒 C MART INDIA</h1>
-    <p>Apni Shopping, Apni Choice!</p>
+    <h1>🛍️ C MART INDIA</h1>
+    <p>Welcome to Our Online Shopping Store</p>
 </header>
 
 <nav>
-    <a href="#">Home</a>
+    <a href="#home">Home</a>
     <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
+    <a href="#cart">My Cart 🛒</a>
 </nav>
 
-<div class="search">
-    <input type="text" id="search"
-    placeholder="Search Products..."
-    oninput="searchProducts()">
+<div class="search" id="home">
+    <input
+        type="text"
+        id="search"
+        placeholder="Search Products..."
+        onkeyup="searchProducts()">
 </div>
 
-<h2>Our Products</h2>
+<h2 id="products">Our Products</h2>
 
-<h3 style="text-align:center">
-    🛍️ Cart: <span id="cart">0</span>
-</h3>
-
-<section class="products" id="products">
+<div class="products">
 
     <div class="product">
         <div class="photo">⌚</div>
         <h3>Smart Watch</h3>
         <p class="price">₹999</p>
-        <button onclick="addCart('Smart Watch')">
+        <button onclick="addToCart('Smart Watch',999)">
             Add to Cart
         </button>
     </div>
@@ -135,65 +177,178 @@ footer {
         <div class="photo">🎧</div>
         <h3>Wireless Earbuds</h3>
         <p class="price">₹599</p>
-        <button onclick="addCart('Wireless Earbuds')">
+        <button onclick="addToCart('Wireless Earbuds',599)">
             Add to Cart
         </button>
     </div>
 
     <div class="product">
         <div class="photo">📱</div>
-        <h3>Mobile Accessories</h3>
-        <p class="price">₹299</p>
-        <button onclick="addCart('Mobile Accessories')">
+        <h3>Mobile Cover</h3>
+        <p class="price">₹199</p>
+        <button onclick="addToCart('Mobile Cover',199)">
             Add to Cart
         </button>
     </div>
 
     <div class="product">
-        <div class="photo">👕</div>
-        <h3>Fashion T-Shirt</h3>
-        <p class="price">₹399</p>
-        <button onclick="addCart('Fashion T-Shirt')">
+        <div class="photo">🔊</div>
+        <h3>Bluetooth Speaker</h3>
+        <p class="price">₹799</p>
+        <button onclick="addToCart('Bluetooth Speaker',799)">
             Add to Cart
         </button>
     </div>
 
-</section>
-<div style="text-align:center; padding:25px;">
-    <h2>Order on WhatsApp</h2>
-    <a href="https://wa.me/917838746903?text=Hello%20C%20MART%20INDIA"
-       target="_blank"
-       style="background:#25D366; color:white; padding:15px 25px;
-       text-decoration:none; border-radius:8px; font-weight:bold;">
-       Order Now on WhatsApp
-    </a>
 </div>
-<footer id="contact">
+
+<h2 id="cart">🛒 My Shopping Cart</h2>
+
+<div class="cart">
+
+    <div id="cartItems">
+        Your Cart is Empty
+    </div>
+
+    <p class="total">
+        Total: ₹<span id="total">0</span>
+    </p>
+
+    <button class="order-btn" onclick="orderWhatsApp()">
+        Order Now on WhatsApp
+    </button>
+
+</div>
+
+<footer>
     <h3>C MART INDIA</h3>
-    <p>Thank You For Shopping!</p>
+    <p>Thank You for Shopping With Us ❤️</p>
+    <p>© 2026 C MART INDIA</p>
 </footer>
 
 <script>
-let count = 0;
 
-function addCart(product) {
-    count++;
-    document.getElementById("cart").innerText = count;
-    alert(product + " added to cart!");
+let cart = [];
+
+function addToCart(name, price) {
+
+    let item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    showCart();
+}
+
+function showCart() {
+
+    let html = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        document.getElementById("cartItems").innerHTML =
+        "Your Cart is Empty";
+    } else {
+
+        cart.forEach((item, index) => {
+
+            let amount = item.price * item.quantity;
+            total += amount;
+
+            html += `
+                <div class="cart-item">
+                    <b>${item.name}</b><br>
+                    Price: ₹${item.price}<br>
+                    Quantity: ${item.quantity}<br>
+                    Amount: ₹${amount}<br>
+
+                    <button onclick="changeQty(${index},1)">+</button>
+
+                    <button onclick="changeQty(${index},-1)">-</button>
+
+                    <button onclick="removeItem(${index})">
+                        Remove
+                    </button>
+                </div>
+            `;
+        });
+
+        document.getElementById("cartItems").innerHTML = html;
+    }
+
+    document.getElementById("total").innerText = total;
+}
+
+function changeQty(index, change) {
+
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    showCart();
+}
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+    showCart();
+}
+
+function orderWhatsApp() {
+
+    if (cart.length === 0) {
+        alert("Please add products to cart first!");
+        return;
+    }
+
+    let message = "Hello C MART INDIA! I want to order:\n\n";
+    let total = 0;
+
+    cart.forEach(item => {
+
+        let amount = item.price * item.quantity;
+
+        message += item.name +
+        " x " + item.quantity +
+        " = ₹" + amount + "\n";
+
+        total += amount;
+    });
+
+    message += "\nTotal Amount: ₹" + total;
+
+    let url = "https://wa.me/917838746903?text=" +
+    encodeURIComponent(message);
+
+    window.open(url, "_blank");
 }
 
 function searchProducts() {
+
     let input = document.getElementById("search")
     .value.toLowerCase();
 
     let products = document.querySelectorAll(".product");
 
-    products.forEach(function(product) {
+    products.forEach(product => {
+
+        let name = product.innerText.toLowerCase();
+
         product.style.display =
-        product.innerText.toLowerCase().includes(input)
-        ? "block" : "none";
+        name.includes(input) ? "block" : "none";
+
     });
 }
+
 </script>
 
 </body>
