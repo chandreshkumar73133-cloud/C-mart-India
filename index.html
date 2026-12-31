@@ -149,6 +149,7 @@ footer {
 <header>
     <h1>🛒 C MART INDIA</h1>
     <p>Apni Shopping, Apni Choice!</p>
+    <button onclick="showLogin()">Login / Sign Up</button>
 </header>
 
 <nav>
@@ -347,6 +348,28 @@ function searchProducts() {
 }
 
 </script>
+<div id="loginBox" style="display:none; background:white; padding:25px; margin:20px; border-radius:15px; text-align:center;">
 
+<h2>Welcome to C MART INDIA</h2>
+
+<input type="text" placeholder="Enter Your Name" style="padding:12px; width:90%; margin:10px;">
+
+<input type="email" placeholder="Enter Email" style="padding:12px; width:90%; margin:10px;">
+
+<button onclick="alert('Login system setup is next!')">
+Login
+</button>
+
+<button onclick="document.getElementById('loginBox').style.display='none'">
+Close
+</button>
+
+</div>
+
+<script>
+function showLogin() {
+document.getElementById('loginBox').style.display='block';
+}
+</script>
 </body>
 </html>
