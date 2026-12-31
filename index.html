@@ -356,8 +356,8 @@ function searchProducts() {
 
 <input type="email" placeholder="Enter Email" style="padding:12px; width:90%; margin:10px;">
 
-<button onclick="alert('Login system setup is next!')">
-Login
+<button onclick="googleLogin()">
+Login with Google
 </button>
 
 <button onclick="document.getElementById('loginBox').style.display='none'">
@@ -370,6 +370,38 @@ Close
 function showLogin() {
 document.getElementById('loginBox').style.display='block';
 }
+</script>
+    <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB8_g8yehYkIQrcEX1DYCP6QJLrFhlmthQ",
+  authDomain: "cmartindia-d9b36.firebaseapp.com",
+  projectId: "cmartindia-d9b36",
+  storageBucket: "cmartindia-d9b36.firebasestorage.app",
+  messagingSenderId: "461504526333",
+  appId: "1:461504526333:web:c95ec331c26454be8b4b94",
+  measurementId: "G-HJRG4T7CDT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+window.googleLogin = async function() {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    alert("Welcome " + result.user.displayName);
+  } catch (error) {
+    alert("Login Error: " + error.message);
+  }
+};
 </script>
 </body>
 </html>
